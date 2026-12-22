@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-gold: #c8a14a;
+  --color-gold-light: #e8d399;
+  --color-navy: #0e1628;
+  --color-navy-surface: #16213a;
+  --color-cream: #faf7f0;
+  --color-white: #ffffff;
+
+  --color-gold-rgb: 200 161 74;
+  --color-gold-light-rgb: 232 211 153;
+  --color-navy-rgb: 14 22 40;
+  --color-navy-surface-rgb: 22 33 58;
+  --color-cream-rgb: 250 247 240;
+
+  /* Memverr motion & hover tokens */
+  --motion-instant: 150ms;
+  --motion-fast: 200ms;
+  --motion-normal: 300ms;
+  --mv-hover-fill-light: rgba(14, 22, 40, 0.06);
+  --mv-hover-fill-dark: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-navy);
+    color: var(--color-navy);
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-poppins), system-ui, -apple-system, "Segoe UI",
+      sans-serif;
+    overflow-x: clip;
+  }
+
+  /* Pointer cursor base layer so native/ARIA interactive controls consistently show pointer */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Sistem hover tombol 3D lift + color swap mengikuti rekaman referensi Memverr (150-200ms, hard offset tanpa blur) */
+.mv-btn {
+  box-shadow: 0 0 0 0 transparent;
+  transition:
+    transform var(--motion-fast) cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--motion-fast) cubic-bezier(0.22, 1, 0.36, 1),
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
+}
+
+.mv-btn:disabled,
+.mv-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  /* Tombol Navy di atas permukaan terang -> terangkat, berubah Emas, alas 3D Navy */
+  .mv-btn-navy:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translate(-3px, -3px);
+    background-color: var(--color-gold);
+    border-color: var(--color-navy);
+    color: var(--color-navy);
+    box-shadow: 3px 4px 0 0 var(--color-navy);
+  }
+
+  /* Tombol Emas di atas permukaan gelap (Navy) -> terangkat, berubah Krem, alas 3D Emas */
+  .mv-btn-gold-on-dark:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translate(-3px, -3px);
+    background-color: var(--color-cream);
+    border-color: var(--color-cream);
+    color: var(--color-navy);
+    box-shadow: 3px 4px 0 0 var(--color-gold);
+  }
+
+  /* Tombol Emas di atas permukaan terang (Krem/Putih) -> terangkat, berubah Navy, alas 3D Emas */
+  .mv-btn-gold-on-light:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translate(-3px, -3px);
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-white);
+    box-shadow: 3px 4px 0 0 var(--color-gold);
+  }
+
+  /* Tombol Outline di atas permukaan terang -> terangkat, terisi Navy, alas 3D Emas */
+  .mv-btn-outline:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translate(-2px, -3px);
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-white);
+    box-shadow: 3px 4px 0 0 var(--color-gold);
+  }
+
+  /* Tombol Outline di atas permukaan gelap -> terangkat, terisi Emas, alas 3D Krem */
+  .mv-btn-outline-dark:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translate(-2px, -3px);
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-navy);
+    box-shadow: 3px 4px 0 0 var(--color-cream);
+  }
+}
+
+/* Efek tekan fisik kembali menempel ke dasar */
+.mv-btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

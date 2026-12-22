@@ -1,0 +1,672 @@
+export interface NavLinkItem {
+  label: string;
+  href: string;
+}
+
+export interface ProductSpecRow {
+  label: string;
+  value: string;
+}
+
+export interface ProductDetail {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  priceRange: string;
+  priceUnitNote: string;
+  highlights: string[];
+  specs: ProductSpecRow[];
+}
+
+export interface CatalogSubItem extends ProductDetail {
+  details: string[];
+}
+
+export interface CatalogCategory {
+  id: string;
+  label: string;
+  shortLabel: string;
+  summary: string;
+  iconName: "cpu" | "shield" | "building" | "briefcase";
+  items: CatalogSubItem[];
+}
+
+export interface ServiceItem {
+  title: string;
+  description: string;
+  iconName: "message" | "truck" | "wrench";
+}
+
+export interface SegmentItem {
+  name: string;
+  description: string;
+  iconName: "building2" | "landmark" | "graduationCap" | "users" | "briefcase";
+}
+
+export interface ReasonItem {
+  title: string;
+  description: string;
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const MARKET_PRICE_DISCLAIMER =
+  "Estimasi kisaran harga pasar di Indonesia. Harga penawaran resmi menyesuaikan merek, spesifikasi detail, dan jumlah unit pengadaan.";
+
+export const SITE_INFO = {
+  name: "Esa Mandiri Cipta",
+  tagline:
+    "Mitra Pengadaan Barang & Jasa Terpercaya untuk Kebutuhan Kantor, Instansi, dan Institusi",
+  address: "JL Manukan Mukti V Blok XI F No. 10, Tandes, Surabaya",
+  phoneDisplay: "081916452535",
+  whatsappInternational: "6281916452535",
+  email: "ubaychumaydi08@gmail.com",
+  mapsEmbedUrl:
+    "https://maps.google.com/maps?q=JL%20Manukan%20Mukti%20V%20Blok%20XI%20F%20No.%2010%2C%20Tandes%2C%20Surabaya&t=&z=16&ie=UTF8&iwloc=&output=embed",
+  mapsDirectUrl:
+    "https://www.google.com/maps/search/?api=1&query=JL+Manukan+Mukti+V+Blok+XI+F+No.+10,+Tandes,+Surabaya",
+  copyright: "© 2026 Esa Mandiri Cipta. Seluruh hak dilindungi.",
+};
+
+export const NAV_LINKS: NavLinkItem[] = [
+  { label: "Tentang", href: "/#tentang" },
+  { label: "Produk", href: "/produk" },
+  { label: "Layanan", href: "/#layanan" },
+  { label: "Alur", href: "/#alur" },
+  { label: "Kontak", href: "/#kontak" },
+];
+
+export const HERO_CONTENT = {
+  title:
+    "Pengadaan barang dan jasa untuk kantor, instansi, dan institusi, dari satu mitra.",
+  subtitle:
+    "Elektronik dan perangkat IT, sistem keamanan, material bangunan, dan perlengkapan kantor. Kami bantu dari konsultasi sampai barang siap dipakai.",
+  primaryCta: "Minta Penawaran",
+  secondaryCta: "Lihat Produk",
+  categories: [
+    "Elektronik & IT",
+    "Sistem Keamanan",
+    "Material Bangunan",
+    "Perlengkapan Kantor",
+  ],
+};
+
+export const ABOUT_CONTENT = {
+  sectionTitle: "Tentang Kami",
+  heading: "Memudahkan pengadaan, mendukung operasional Anda.",
+  description:
+    "Esa Mandiri Cipta adalah usaha yang bergerak di bidang pengadaan barang dan jasa, khususnya perangkat elektronik, sistem keamanan (termasuk CCTV), material bangunan, dan perlengkapan kantor bagi perusahaan, instansi, sekolah, dan lembaga.",
+  nameMeanings: [
+    {
+      term: "ESA",
+      meaning:
+        "Utuh dan tunggal. Satu komitmen untuk fokus, konsisten, dan sungguh-sungguh melayani setiap kebutuhan pelanggan.",
+    },
+    {
+      term: "MANDIRI",
+      meaning:
+        "Profesional dan bertanggung jawab. Berdiri di atas kemampuan sendiri dan menjaga kepercayaan dalam setiap pekerjaan.",
+    },
+    {
+      term: "CIPTA",
+      meaning:
+        "Karya dan solusi. Menghadirkan pengadaan yang tepat guna dan memberi nilai nyata bagi pelanggan.",
+    },
+  ],
+  closingLine: "Satu komitmen. Bekerja mandiri. Menciptakan solusi.",
+};
+
+export const CATALOG_CATEGORIES: CatalogCategory[] = [
+  {
+    id: "elektronik-it",
+    label: "Elektronik & Perangkat IT",
+    shortLabel: "Elektronik & IT",
+    summary:
+      "Perangkat kerja yang andal untuk menunjang produktivitas kantor, sekolah, dan instansi.",
+    iconName: "cpu",
+    items: [
+      {
+        id: "katalog-laptop",
+        name: "Laptop",
+        category: "Elektronik & Perangkat IT",
+        summary:
+          "Laptop operasional kantor dan kegiatan belajar mengajar dengan beragam pilihan merek serta spesifikasi.",
+        image: "/images/products/laptop.webp",
+        imageAlt: "Laptop operasional kantor dan pembelajaran",
+        priceRange: "Rp 4.000.000 - Rp 14.000.000",
+        priceUnitNote: "per unit (estimasi pasar entry-level hingga mid-range bisnis)",
+        details: [
+          "Operasional kantor",
+          "Kegiatan belajar mengajar",
+          "Berbagai pilihan merek dan spesifikasi",
+        ],
+        highlights: [
+          "Operasional kantor",
+          "Kegiatan belajar mengajar",
+          "Berbagai pilihan merek dan spesifikasi",
+        ],
+        specs: [
+          { label: "Penggunaan", value: "Administrasi, presentasi, dan kegiatan belajar mengajar" },
+          { label: "Memori & Storage", value: "RAM 8 GB - 16 GB, SSD 256 GB - 512 GB" },
+          { label: "Layar", value: "14 inci - 15,6 inci Full HD anti-glare" },
+          { label: "Pengadaan", value: "Bisa satuan maupun pengadaan banyak unit untuk lab/kantor" },
+        ],
+      },
+      {
+        id: "komputer",
+        name: "Komputer",
+        category: "Elektronik & Perangkat IT",
+        summary:
+          "PC desktop dan all-in-one untuk kebutuhan administrasi, pelayanan, dan ruang kerja kantor.",
+        image: "/images/products/komputer.webp",
+        imageAlt: "PC desktop all-in-one kantor lengkap dengan keyboard dan mouse",
+        priceRange: "Rp 5.000.000 - Rp 15.000.000",
+        priceUnitNote: "per unit (estimasi PC desktop / All-in-One standar hingga bisnis)",
+        details: [
+          "PC desktop dan all-in-one",
+          "Unit untuk kebutuhan administrasi dan kantor",
+          "Spesifikasi disesuaikan kebutuhan",
+        ],
+        highlights: [
+          "PC desktop dan all-in-one",
+          "Unit untuk kebutuhan administrasi dan kantor",
+          "Spesifikasi disesuaikan kebutuhan",
+        ],
+        specs: [
+          { label: "Tipe Perangkat", value: "Desktop Tower, Mini PC, dan All-in-One (AIO)" },
+          { label: "Ukuran Layar AIO", value: "21,5 inci hingga 24 inci Full HD" },
+          { label: "Memori & Storage", value: "RAM 8 GB - 16 GB, SSD 256 GB - 512 GB" },
+          { label: "Kelengkapan", value: "Keyboard, mouse, dan opsi penyesuaian spesifikasi kantor" },
+        ],
+      },
+      {
+        id: "katalog-perangkat-pendukung",
+        name: "Perangkat Pendukung",
+        category: "Elektronik & Perangkat IT",
+        summary:
+          "Monitor, printer, scanner, aksesori komputer, dan perangkat jaringan untuk menunjang produktivitas.",
+        image: "/images/products/perangkat-pendukung.webp",
+        imageAlt: "Monitor kantor, printer multifungsi, scanner, dan perangkat jaringan",
+        priceRange: "Rp 1.100.000 - Rp 5.000.000",
+        priceUnitNote: "per unit (estimasi monitor, printer, scanner, atau jaringan)",
+        details: [
+          "Monitor, printer, dan scanner",
+          "Aksesori dan periferal",
+          "Perangkat jaringan pendukung",
+        ],
+        highlights: [
+          "Monitor, printer, dan scanner",
+          "Aksesori dan periferal",
+          "Perangkat jaringan pendukung",
+        ],
+        specs: [
+          { label: "Monitor", value: "21,5 - 27 inci panel IPS (estimasi Rp 1,1 - 4,5 jt)" },
+          { label: "Printer", value: "Ink tank cetak-scan-copy atau laser monokrom (Rp 1,8 - 4,5 jt)" },
+          { label: "Scanner", value: "Document scanner ADF/flatbed untuk arsip (Rp 2,5 - 5 jt+)" },
+          { label: "Jaringan & Periferal", value: "Router, switch, kabel LAN, keyboard, mouse, dan UPS" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "sistem-keamanan",
+    label: "Sistem Keamanan & Kontrol Akses",
+    shortLabel: "Sistem Keamanan",
+    summary:
+      "Melindungi aset dan ruang penting dengan teknologi akses yang modern dan praktis.",
+    iconName: "shield",
+    items: [
+      {
+        id: "smart-door-lock",
+        name: "Smart Door Lock",
+        category: "Sistem Keamanan & Kontrol Akses",
+        summary:
+          "Kunci pintu digital untuk ruang kantor, ruang pimpinan, kelas, dan area terbatas.",
+        image: "/images/products/smart-door-lock.webp",
+        imageAlt: "Kunci pintu digital smart door lock dengan keypad dan sidik jari",
+        priceRange: "Rp 600.000 - Rp 4.500.000",
+        priceUnitNote: "per unit (belum termasuk variasi pintu khusus / instalasi)",
+        details: [
+          "Kunci pintu digital untuk ruang kantor, kelas, dan area terbatas",
+        ],
+        highlights: [
+          "Kunci pintu digital untuk ruang kantor, kelas, dan area terbatas",
+          "Akses cepat dengan PIN, sidik jari, kartu, dan kunci cadangan",
+        ],
+        specs: [
+          { label: "Metode Buka Kunci", value: "Sidik jari, kode PIN, kartu RFID, dan kunci mekanis" },
+          { label: "Kecocokan Pintu", value: "Pintu kayu, aluminium, hingga pintu kantor/ruang arsip" },
+          { label: "Sumber Daya", value: "Baterai AA dengan port daya darurat USB" },
+          { label: "Layanan", value: "Tersedia jasa pemasangan hingga siap digunakan" },
+        ],
+      },
+      {
+        id: "fingerprint-face-id",
+        name: "Fingerprint & Face ID",
+        category: "Sistem Keamanan & Kontrol Akses",
+        summary:
+          "Perangkat akses ruangan dan absensi karyawan/staf berbasis sidik jari serta pengenalan wajah.",
+        image: "/images/products/fingerprint-face-id.webp",
+        imageAlt: "Mesin absensi dan akses biometrik sidik jari serta Face ID",
+        priceRange: "Rp 800.000 - Rp 3.500.000",
+        priceUnitNote: "per unit (estimasi standalone hingga terminal Face ID jaringan)",
+        details: [
+          "Akses ruangan dan absensi dengan sidik jari atau pengenalan wajah yang cepat dan akurat",
+        ],
+        highlights: [
+          "Akses ruangan dan absensi dengan sidik jari atau pengenalan wajah yang cepat dan akurat",
+          "Mendukung pencatatan kehadiran kantor, sekolah, maupun instansi",
+        ],
+        specs: [
+          { label: "Biometrik", value: "Sidik jari optik, pengenalan wajah (Face ID), kartu, dan PIN" },
+          { label: "Konektivitas", value: "TCP/IP (LAN), USB flashdisk, dan opsi WiFi" },
+          { label: "Integrasi", value: "Dapat dihubungkan ke sistem absensi maupun kunci akses pintu" },
+          { label: "Pemasangan", value: "Tersedia instalasi dan panduan penggunaan awal" },
+        ],
+      },
+      {
+        id: "cctv",
+        name: "CCTV",
+        category: "Sistem Keamanan & Kontrol Akses",
+        summary:
+          "Kamera pengawas indoor dan outdoor untuk memantau serta merekam area kantor, sekolah, dan fasilitas.",
+        image: "/images/products/cctv.webp",
+        imageAlt: "Kamera pengawas CCTV dome indoor dan bullet outdoor",
+        priceRange: "Rp 1.500.000 - Rp 12.000.000",
+        priceUnitNote: "per paket (estimasi 2 titik, 4 titik, hingga 8+ titik kamera)",
+        details: [
+          "Kamera pengawas untuk memantau dan merekam area kantor, sekolah, dan fasilitas",
+        ],
+        highlights: [
+          "Kamera pengawas untuk memantau dan merekam area kantor, sekolah, dan fasilitas",
+          "Pilihan paket 2, 4, 8 titik atau lebih sesuai luas area",
+        ],
+        specs: [
+          { label: "Tipe Kamera", value: "Dome (dalam ruangan) dan Bullet tahan cuaca (luar ruangan)" },
+          { label: "Resolusi Umum", value: "2 MP Full HD hingga 5 MP dengan fitur night vision" },
+          { label: "Kelengkapan Paket", value: "Kamera, DVR/NVR, harddisk perekam, kabel, dan adaptor" },
+          { label: "Instalasi", value: "Tersedia jasa penarikan kabel, pemasangan, dan konfigurasi" },
+        ],
+      },
+      {
+        id: "kontrol-akses",
+        name: "Kontrol Akses",
+        category: "Sistem Keamanan & Kontrol Akses",
+        summary:
+          "Sistem pengaturan hak akses pintu ruangan agar ruang server, arsip, dan area penting lebih terlindungi.",
+        image: "/images/products/kontrol-akses.webp",
+        imageAlt: "Perangkat sistem kontrol akses pintu RFID keypad dan kunci magnetik",
+        priceRange: "Rp 1.600.000 - Rp 3.500.000",
+        priceUnitNote: "per titik pintu (estimasi paket reader, kunci elektrik, dan adaptor)",
+        details: [
+          "Pengaturan hak akses ruangan agar area penting lebih terlindungi",
+        ],
+        highlights: [
+          "Pengaturan hak akses ruangan agar area penting lebih terlindungi",
+          "Cocok untuk ruang arsip, ruang server, laboratorium, dan kantor",
+        ],
+        specs: [
+          { label: "Komponen Utama", value: "Reader kartu/PIN/biometrik, magnetic lock atau dropbolt" },
+          { label: "Kelengkapan", value: "Tombol keluar (exit button), power supply, dan braket pintu" },
+          { label: "Tipe Pintu", value: "Pintu kaca frameless, aluminium, maupun pintu kayu" },
+          { label: "Instalasi", value: "Termasuk opsi survei lokasi dan pemasangan hingga siap pakai" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "material-bangunan",
+    label: "Material Bangunan",
+    shortLabel: "Material Bangunan",
+    summary:
+      "Material pendukung pembangunan dan perawatan gedung kantor, sekolah, dan fasilitas lembaga.",
+    iconName: "building",
+    items: [
+      {
+        id: "upvc",
+        name: "uPVC",
+        category: "Material Bangunan",
+        summary:
+          "Profil kusen, pintu, jendela, serta pipa dan fitting uPVC yang tahan cuaca dan minim perawatan.",
+        image: "/images/products/upvc.webp",
+        imageAlt: "Profil kusen, pintu, jendela, dan pipa uPVC untuk gedung kantor",
+        priceRange: "Rp 150.000 - Rp 3.600.000",
+        priceUnitNote: "kusen Rp 150-500 rb/m', pintu set Rp 1,5-3,6 jt/unit",
+        details: ["Pintu dan jendela", "Kusen dan profil", "Pipa dan fitting"],
+        highlights: ["Pintu dan jendela", "Kusen dan profil", "Pipa dan fitting"],
+        specs: [
+          { label: "Kusen & Profil", value: "Profil multi-chamber tahan rayap dan korosi (Rp 150 - 300 rb/m')" },
+          { label: "Jendela & Pintu", value: "Model casement/geser dan daun pintu set (Rp 1,5 - 3,6 jt/unit)" },
+          { label: "Pipa & Fitting", value: "Tersedia berbagai diameter untuk kebutuhan gedung" },
+          { label: "Aplikasi", value: "Renovasi gedung kantor, ruang kelas, dan fasilitas umum" },
+        ],
+      },
+      {
+        id: "wallpaper",
+        name: "Wallpaper",
+        category: "Material Bangunan",
+        summary:
+          "Wallpaper dinding dengan beragam motif dan warna untuk ruang rapat, lobi, kantor, dan ruang kelas.",
+        image: "/images/products/wallpaper.webp",
+        imageAlt: "Gulungan wallpaper dinding tekstur netral untuk ruang kantor dan rapat",
+        priceRange: "Rp 70.000 - Rp 450.000",
+        priceUnitNote: "per roll (estimasi standar 0,53x10m hingga ukuran proyek)",
+        details: [
+          "Untuk kantor dan ruang kelas",
+          "Beragam motif dan warna",
+          "Cocok untuk ruang rapat, lobi, dan area publik",
+        ],
+        highlights: [
+          "Untuk kantor dan ruang kelas",
+          "Beragam motif dan warna",
+          "Cocok untuk ruang rapat, lobi, dan area publik",
+        ],
+        specs: [
+          { label: "Bahan", value: "Vinyl bertekstur tahan lap dan mudah dibersihkan" },
+          { label: "Ukuran Roll Umum", value: "0,53 m x 10 m (±5 m2) atau roll lebar 1,06 m x 15 m" },
+          { label: "Motif", value: "Polos bertekstur, garis modern, geometris, dan serat alami" },
+          { label: "Opsi Layanan", value: "Pengadaan material sekaligus jasa pemasangan di lokasi" },
+        ],
+      },
+      {
+        id: "plafon",
+        name: "Plafon",
+        category: "Material Bangunan",
+        summary:
+          "Material plafon gypsum dan PVC beserta rangka hollow dan perlengkapan pendukung untuk gedung operasional.",
+        image: "/images/products/plafon.webp",
+        imageAlt: "Plafon gypsum dan PVC modern dengan pencahayaan rapi pada ruang kantor",
+        priceRange: "Rp 130.000 - Rp 270.000",
+        priceUnitNote: "per m2 terpasang (material lembaran mulai Rp 30.000/m)",
+        details: [
+          "Untuk kantor, sekolah, dan gedung",
+          "Berbagai jenis dan ukuran",
+          "Rangka dan perlengkapan pendukung",
+        ],
+        highlights: [
+          "Untuk kantor, sekolah, dan gedung",
+          "Berbagai jenis dan ukuran",
+          "Rangka dan perlengkapan pendukung",
+        ],
+        specs: [
+          { label: "Plafon Gypsum", value: "Papan 9 mm + rangka hollow (estimasi Rp 130 - 250 rb/m2)" },
+          { label: "Plafon PVC", value: "Tahan lembap & anti rayap (estimasi Rp 200 - 270 rb/m2 terpasang)" },
+          { label: "Perlengkapan", value: "Rangka hollow, list profil, sekrup, dan aksesoris pemasangan" },
+          { label: "Aplikasi", value: "Ruang kerja, aula sekolah, koridor, dan lobi instansi" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "perlengkapan-kantor",
+    label: "Perlengkapan Kantor",
+    shortLabel: "Perlengkapan Kantor",
+    summary:
+      "Dari kebutuhan harian hingga perlengkapan pendukung kegiatan instansi dan lembaga.",
+    iconName: "briefcase",
+    items: [
+      {
+        id: "atk",
+        name: "Alat Tulis Kantor (ATK)",
+        category: "Perlengkapan Kantor",
+        summary:
+          "Kertas HVS, pulpen, map, buku, stapler, dan kebutuhan tulis-menulis rutin kantor maupun instansi.",
+        image: "/images/products/atk.webp",
+        imageAlt: "Paket alat tulis kantor berisi kertas A4, pulpen, buku catatan, dan klip",
+        priceRange: "Rp 42.000 - Rp 60.000 / rim",
+        priceUnitNote: "kertas HVS; paket ATK bulanan menyesuaikan daftar item",
+        details: [
+          "Kertas, pulpen, map, buku, dan kebutuhan tulis-menulis harian",
+        ],
+        highlights: [
+          "Kertas, pulpen, map, buku, dan kebutuhan tulis-menulis harian",
+          "Tersedia pengadaan rutin bulanan maupun per termin instansi",
+        ],
+        specs: [
+          { label: "Kertas Fotokopi", value: "HVS A4/F4 70-75 gsm (estimasi Rp 42 - 60 rb/rim)" },
+          { label: "Alat Tulis", value: "Pulpen, pensil, spidol, stabilo, dan buku catatan" },
+          { label: "Kelengkapan Meja", value: "Stapler, isi staples, binder clip, lakban, dan map" },
+          { label: "Pembelian", value: "Bisa disesuaikan daftar belanja rutin kantor/sekolah" },
+        ],
+      },
+      {
+        id: "administrasi-arsip",
+        name: "Administrasi & Arsip",
+        category: "Perlengkapan Kantor",
+        summary:
+          "Folder, box file, ordner, stempel, dan perlengkapan pengelolaan dokumen instansi.",
+        image: "/images/products/administrasi-arsip.webp",
+        imageAlt: "Box file arsip, folder dokumen ordner, dan perlengkapan stempel kantor",
+        priceRange: "Rp 15.000 - Rp 60.000",
+        priceUnitNote: "per buah (estimasi box arsip, box file, hingga ordner folio)",
+        details: [
+          "Folder, box file, stempel, dan perlengkapan pengelolaan dokumen",
+        ],
+        highlights: [
+          "Folder, box file, stempel, dan perlengkapan pengelolaan dokumen",
+          "Membantu penataan arsip administrasi lebih rapi dan tahan lama",
+        ],
+        specs: [
+          { label: "Box File & Arsip", value: "Plastik/kardus arsip A4 & F4 (estimasi Rp 15 - 60 rb/buah)" },
+          { label: "Ordner / Map", value: "Lever arch file folio, business file, dan map gantung" },
+          { label: "Administrasi", value: "Stempel, bantalan tinta, buku agenda, dan pembatas indeks" },
+          { label: "Volume", value: "Tersedia pembelian lusinan maupun paket pengarsipan ruang" },
+        ],
+      },
+      {
+        id: "peralatan-ruang-kerja",
+        name: "Peralatan Ruang Kerja",
+        category: "Perlengkapan Kantor",
+        summary:
+          "Perlengkapan pendukung aktivitas harian di meja kerja, ruang rapat, dan ruang kelas.",
+        image: "/images/products/peralatan-ruang-kerja.webp",
+        imageAlt: "Set peralatan ruang kerja termasuk desk organizer, rak surat, dan kalkulator",
+        priceRange: "Rp 35.000 - Rp 150.000",
+        priceUnitNote: "per buah/set (estimasi organizer meja, letter tray, dan alat bantu)",
+        details: [
+          "Perlengkapan pendukung aktivitas di kantor, kelas, dan ruang rapat",
+        ],
+        highlights: [
+          "Perlengkapan pendukung aktivitas di kantor, kelas, dan ruang rapat",
+          "Menunjang kerapian meja staf dan kelengkapan ruang rapat",
+        ],
+        specs: [
+          { label: "Penataan Meja", value: "Desk organizer, letter tray 3 susun (Rp 35 - 110 rb)" },
+          { label: "Alat Bantu Kerja", value: "Kalkulator kantor, perforator, gunting, dan cutter" },
+          { label: "Ruang Rapat", value: "Perlengkapan papan tulis, spidol boardmarker, dan penghapus" },
+          { label: "Ketersediaan", value: "Dapat digabung dalam satu paket pengadaan kantor" },
+        ],
+      },
+      {
+        id: "kebutuhan-sekolah-lembaga",
+        name: "Kebutuhan Sekolah & Lembaga",
+        category: "Perlengkapan Kantor",
+        summary:
+          "Perlengkapan operasional ruang kelas, tata usaha, dan kegiatan belajar bagi sekolah serta yayasan.",
+        image: "/images/products/kebutuhan-sekolah-lembaga.webp",
+        imageAlt: "Perlengkapan operasional sekolah berupa papan tulis magnetik dan alat kelas",
+        priceRange: "Rp 35.000 - Rp 350.000",
+        priceUnitNote: "per pak / unit (buku pak mulai Rp 35 rb, papan tulis & set kelas bervariasi)",
+        details: [
+          "Perlengkapan operasional bagi institusi pendidikan dan lembaga terkait",
+        ],
+        highlights: [
+          "Perlengkapan operasional bagi institusi pendidikan dan lembaga terkait",
+          "Menunjang operasional ruang kelas, ruang guru, dan tata usaha",
+        ],
+        specs: [
+          { label: "Kebutuhan Kelas", value: "Papan tulis magnetik, spidol, penghapus, dan alat peraga dasar" },
+          { label: "Buku & Kertas", value: "Buku tulis pak, buku administrasi sekolah, dan kertas ujian" },
+          { label: "Tata Usaha", value: "Perlengkapan arsip siswa, map rapor, dan ATK staf" },
+          { label: "Skema Pengadaan", value: "Menyesuaikan kebutuhan tahun ajaran dan anggaran sekolah" },
+        ],
+      },
+    ],
+  },
+];
+
+export const SERVICES_CONTENT = {
+  sectionTitle: "Layanan Jasa Pendukung",
+  heading:
+    "Pendampingan menyeluruh agar setiap pengadaan berjalan lancar dan siap digunakan.",
+  items: [
+    {
+      title: "Konsultasi Kebutuhan",
+      description:
+        "Membantu menentukan produk, jumlah, dan spesifikasi sesuai kebutuhan dan anggaran.",
+      iconName: "message",
+    },
+    {
+      title: "Pengadaan & Pengiriman",
+      description:
+        "Pengadaan barang sesuai kesepakatan dan pengiriman ke lokasi Anda.",
+      iconName: "truck",
+    },
+    {
+      title: "Instalasi & Pemasangan",
+      description:
+        "Pemasangan perangkat dan material, termasuk CCTV dan sistem keamanan, hingga siap digunakan.",
+      iconName: "wrench",
+    },
+  ] satisfies ServiceItem[],
+};
+
+export const SEGMENTS_CONTENT = {
+  sectionTitle: "Siapa yang Kami Layani",
+  items: [
+    {
+      name: "Perusahaan",
+      description: "Kebutuhan operasional dan perangkat kerja karyawan.",
+      iconName: "building2",
+    },
+    {
+      name: "Instansi",
+      description: "Pemenuhan kebutuhan barang dan jasa kantor instansi.",
+      iconName: "landmark",
+    },
+    {
+      name: "Sekolah",
+      description: "Perangkat belajar, administrasi, dan keamanan sekolah.",
+      iconName: "graduationCap",
+    },
+    {
+      name: "Lembaga",
+      description: "Yayasan dan lembaga terkait dengan kebutuhan operasional.",
+      iconName: "users",
+    },
+    {
+      name: "Kantor",
+      description:
+        "Kantor usaha yang membutuhkan perangkat dan perlengkapan kerja.",
+      iconName: "briefcase",
+    },
+  ] satisfies SegmentItem[],
+};
+
+export const WHY_US_CONTENT = {
+  sectionTitle: "Mengapa Esa Mandiri Cipta",
+  items: [
+    {
+      title: "Satu Pintu",
+      description:
+        "Elektronik, keamanan, material bangunan, dan perlengkapan kantor dari satu mitra.",
+    },
+    {
+      title: "Sesuai Kebutuhan",
+      description:
+        "Produk dan spesifikasi disesuaikan dengan kebutuhan dan anggaran.",
+    },
+    {
+      title: "Transparan & Akuntabel",
+      description:
+        "Penawaran yang jelas dan administrasi pengadaan yang tertib.",
+    },
+    {
+      title: "Terpercaya",
+      description:
+        "Pendampingan sebelum dan sesudah pembelian dengan layanan responsif.",
+    },
+  ] satisfies ReasonItem[],
+};
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    number: "01",
+    title: "Konsultasi",
+    description: "Memahami kebutuhan, jumlah, dan anggaran Anda.",
+  },
+  {
+    number: "02",
+    title: "Penawaran",
+    description: "Penawaran harga dan spesifikasi yang jelas.",
+  },
+  {
+    number: "03",
+    title: "Pengadaan",
+    description: "Barang disiapkan sesuai kesepakatan.",
+  },
+  {
+    number: "04",
+    title: "Pengiriman",
+    description: "Barang dikirim dan dipasang sampai siap pakai.",
+  },
+  {
+    number: "05",
+    title: "Serah Terima",
+    description: "Barang diterima dan dipastikan sesuai kesepakatan.",
+  },
+];
+
+export const VISION_MISSION_CONTENT = {
+  vision:
+    "Menjadi mitra pengadaan barang dan jasa yang terpercaya dan profesional, serta menjadi pilihan utama bagi perusahaan, instansi, sekolah, dan lembaga dalam memenuhi kebutuhan operasional mereka.",
+  missions: [
+    "Menyediakan produk elektronik, sistem keamanan, material bangunan, dan perlengkapan kantor yang berkualitas dan sesuai kebutuhan.",
+    "Memberikan layanan pengadaan yang cepat, transparan, dan akuntabel.",
+    "Membangun hubungan jangka panjang melalui kepercayaan dan layanan yang responsif.",
+    "Terus berkembang mengikuti kebutuhan pelanggan dan perkembangan teknologi.",
+  ],
+  target:
+    "Menjadi penyedia pengadaan barang dan jasa yang terpercaya di bidang elektronik, sistem keamanan, material bangunan, dan perlengkapan kantor, serta terus memperluas jangkauan layanan ke berbagai instansi dan lembaga.",
+};
+
+export const CTA_BANNER_CONTENT = {
+  title: "Mari bekerja sama.",
+  description:
+    "Hubungi kami untuk memenuhi kebutuhan pengadaan barang dan jasa Anda.",
+  buttonLabel: "Chat WhatsApp Sekarang",
+};
+
+export const FORM_CATEGORIES = [
+  "Elektronik & IT",
+  "Sistem Keamanan",
+  "Material Bangunan",
+  "Perlengkapan Kantor",
+  "Lainnya",
+] as const;
+
+// Pilihan 1 barang unggulan dari tiap kategori untuk ditampilkan di landing page (/)
+const FEATURED_ITEM_IDS = [
+  "katalog-laptop",
+  "cctv",
+  "upvc",
+  "atk",
+] as const;
+
+export function getCuratedHomeProducts(): CatalogSubItem[] {
+  const allItems = CATALOG_CATEGORIES.flatMap((cat) => cat.items);
+  return FEATURED_ITEM_IDS.map((id) =>
+    allItems.find((item) => item.id === id)
+  ).filter((item): item is CatalogSubItem => Boolean(item));
+}
+
+export function getTotalProductCount(): number {
+  return CATALOG_CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
+}
