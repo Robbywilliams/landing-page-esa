@@ -97,7 +97,7 @@ export function About() {
   return (
     <section
       id="tentang"
-      className="relative overflow-hidden bg-cream py-16 text-navy sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-cream py-12 text-navy sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Bagian atas: editorial kiri + plakat identitas navy kanan */}
@@ -159,7 +159,7 @@ export function About() {
               <p className="text-xs font-semibold text-[#D6DCE5]">
                 Fokus Bidang Pengadaan
               </p>
-              <ul className="mt-3 grid grid-cols-2 gap-2.5 text-sm text-white">
+              <ul className="mt-3 grid grid-cols-1 gap-2 text-sm text-white sm:grid-cols-2 sm:gap-2.5">
                 {HERO_CONTENT.categories.map((category) => (
                   <li
                     key={category}
@@ -213,16 +213,16 @@ export function About() {
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setActiveIndex(idx)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
-                    className={`group relative flex min-h-[52px] flex-col justify-center rounded-xl border px-3 py-3 text-left transition-colors sm:px-5 sm:py-4 ${
+                    className={`group relative flex min-h-[48px] flex-col justify-center rounded-xl border px-2 py-2.5 text-center transition-colors sm:min-h-[52px] sm:px-5 sm:py-4 lg:text-left ${
                       isActive
                         ? "border-navy bg-navy text-white shadow-sm"
                         : "border-navy/15 bg-white text-navy hover:border-navy/40"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center justify-center gap-3 lg:justify-between">
                       <div>
                         <span
-                          className={`block text-base font-bold tracking-wide sm:text-lg ${
+                          className={`block text-xs font-bold tracking-wide sm:text-lg ${
                             isActive ? "text-white" : "text-navy"
                           }`}
                         >
@@ -278,7 +278,7 @@ export function About() {
                     </div>
                   </div>
 
-                  <div className="mt-7 flex items-center justify-between border-t border-navy/10 pt-4 text-xs font-medium text-[#3A455B]">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy/10 pt-4 text-xs font-medium text-[#3A455B] sm:mt-7">
                     <span>{ABOUT_CONTENT.closingLine}</span>
                     <div className="flex items-center gap-1.5" aria-hidden="true">
                       {ABOUT_CONTENT.nameMeanings.map((m, i) => (

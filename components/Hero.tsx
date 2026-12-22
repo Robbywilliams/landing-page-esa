@@ -24,7 +24,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative -mt-[78px] overflow-hidden bg-navy pb-14 pt-28 text-white sm:-mt-[84px] sm:pb-16 sm:pt-32 md:flex md:min-h-[100dvh] md:items-center lg:pb-16 lg:pt-28"
+      className="relative -mt-[78px] overflow-hidden bg-navy pb-12 pt-24 text-white sm:-mt-[84px] sm:pb-16 sm:pt-32 md:flex md:min-h-[100dvh] md:items-center lg:pb-16 lg:pt-28"
     >
       {/* Elemen geometris sampul company profile: lingkaran lembut transparan & garis emas diagonal */}
       <div
@@ -61,7 +61,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.15 }}
-              className="text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]"
+              className="text-[1.75rem] font-bold leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]"
             >
               {HERO_CONTENT.title}
             </motion.h1>
@@ -70,7 +70,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.3 }}
-              className="mt-5 max-w-[54ch] text-base font-light leading-relaxed text-[#D6DCE5] sm:text-lg"
+              className="mt-4 max-w-[54ch] text-[15px] font-light leading-relaxed text-[#D6DCE5] sm:mt-5 sm:text-lg"
             >
               {HERO_CONTENT.subtitle}
             </motion.p>
@@ -97,13 +97,13 @@ export function Hero() {
                   value={quickNeed}
                   onChange={(e) => setQuickNeed(e.target.value)}
                   placeholder="Ketik kebutuhan (laptop, CCTV, uPVC, ATK)..."
-                  className="min-h-[44px] w-full rounded-lg bg-transparent px-1.5 text-sm text-navy placeholder:text-[#3A455B]/75 focus-visible:outline-navy"
+                  className="min-h-[44px] w-full rounded-lg bg-transparent px-1.5 text-base text-navy placeholder:text-[#3A455B]/75 focus-visible:outline-navy sm:text-sm"
                 />
               </div>
 
               <button
                 type="submit"
-                className="mv-btn mv-btn-gold-on-light inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-xl border border-gold bg-gold px-6 py-2.5 text-sm font-semibold text-navy"
+                className="mv-btn mv-btn-gold-on-light inline-flex min-h-[46px] w-full shrink-0 items-center justify-center rounded-xl border border-gold bg-gold px-6 py-2.5 text-sm font-semibold text-navy sm:w-auto"
               >
                 {HERO_CONTENT.primaryCta}
               </button>
@@ -113,15 +113,15 @@ export function Hero() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.6 }}
-              className="mt-5 flex flex-wrap items-center gap-5"
+              className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
             >
               <a
                 href="#produk"
-                className="mv-btn mv-btn-outline-dark inline-flex min-h-[44px] items-center justify-center rounded-xl border border-gold/60 bg-navy-surface/80 px-5 py-2.5 text-sm font-semibold text-white"
+                className="mv-btn mv-btn-outline-dark inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-gold/60 bg-navy-surface/80 px-5 py-2.5 text-sm font-semibold text-white sm:w-auto"
               >
                 {HERO_CONTENT.secondaryCta}
               </a>
-              <span className="text-sm font-light text-[#D6DCE5]">
+              <span className="text-xs font-light leading-relaxed text-[#D6DCE5] sm:text-sm">
                 {SITE_INFO.address}
               </span>
             </motion.div>

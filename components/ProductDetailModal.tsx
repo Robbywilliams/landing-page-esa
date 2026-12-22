@@ -112,7 +112,7 @@ export function ProductDetailModal({
               </button>
             </div>
 
-            <div className="grid gap-6 p-5 sm:gap-8 sm:p-7 lg:grid-cols-12">
+            <div className="grid gap-6 p-4 pb-6 sm:gap-8 sm:p-7 lg:grid-cols-12">
               {/* Foto produk besar + blok estimasi harga */}
               <div className="space-y-4 lg:col-span-5">
                 <div className="overflow-hidden rounded-xl border border-navy/10 bg-[#F5F2EB]">
@@ -168,19 +168,19 @@ export function ProductDetailModal({
                   </dl>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3 pt-2">
+                <div className="mt-6 flex flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                   <a
                     href={buildProductWhatsAppUrl(product.name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mv-btn mv-btn-gold-on-light inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-gold bg-gold px-6 py-3 text-center text-sm font-semibold text-navy sm:flex-none"
+                    className="mv-btn mv-btn-gold-on-light inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-gold bg-gold px-5 py-3 text-center text-sm font-semibold text-navy sm:w-auto sm:px-6"
                   >
                     Tanya &amp; Minta Penawaran via WhatsApp
                   </a>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="mv-btn mv-btn-outline inline-flex min-h-[48px] items-center justify-center rounded-full border border-navy/25 bg-white px-5 py-3 text-sm font-semibold text-navy"
+                    className="mv-btn mv-btn-outline inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-navy/25 bg-white px-5 py-3 text-sm font-semibold text-navy sm:w-auto"
                   >
                     Tutup
                   </button>

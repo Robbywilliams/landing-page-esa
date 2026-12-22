@@ -27,15 +27,15 @@ export function Segments() {
           <div
             key={`top-${color}`}
             style={{ backgroundColor: color }}
-            className="h-14 w-full sm:h-20"
+            className="h-8 w-full sm:h-14 lg:h-20"
           />
         ))}
       </div>
 
-      <div className="bg-[#26468A] py-16 sm:py-20 lg:py-24">
+      <div className="bg-[#26468A] py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Header editorial 2 kolom ala Memverr: judul besar kiri, ringkasan kanan */}
-          <div className="grid gap-6 pb-10 lg:grid-cols-12 lg:items-end lg:pb-14">
+          <div className="grid gap-5 pb-8 lg:grid-cols-12 lg:items-end lg:pb-14">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="h-0.5 w-8 bg-gold" />
@@ -76,7 +76,7 @@ export function Segments() {
                     isSecondRowOrBelow ? "lg:border-t" : "lg:border-t-0"
                   } ${isRightCol ? "lg:border-l lg:border-white/20" : ""}`}
                 >
-                  <div className="grid h-full grid-cols-1 gap-3 px-2 py-7 sm:grid-cols-12 sm:items-start sm:gap-6 sm:px-5 sm:py-9 lg:px-7 lg:py-10">
+                  <div className="grid h-full grid-cols-1 gap-2 px-1 py-5 sm:grid-cols-12 sm:items-start sm:gap-6 sm:px-5 sm:py-9 lg:px-7 lg:py-10">
                     <div className="sm:col-span-5">
                       <h3 className="text-lg font-bold text-white sm:text-xl">
                         {segment.name}
@@ -100,7 +100,7 @@ export function Segments() {
           <div
             key={`bottom-${color}`}
             style={{ backgroundColor: color }}
-            className="h-14 w-full sm:h-20"
+            className="h-8 w-full sm:h-14 lg:h-20"
           />
         ))}
       </div>

@@ -28,11 +28,18 @@
   html {
     background-color: var(--color-navy);
     color: var(--color-navy);
-    scroll-padding-top: 84px;
+    scroll-padding-top: 76px;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 84px;
+    }
   }
 
   body {
-    background-color: var(--color-cream);
+    background-color: var(--color-navy);
     color: var(--color-navy);
     font-family: var(--font-poppins), system-ui, -apple-system, "Segoe UI",
       sans-serif;
@@ -155,9 +162,9 @@
   }
 }
 
-/* Efek tekan fisik kembali menempel ke dasar */
+/* Efek tekan fisik kembali menempel ke dasar (termasuk feedback tap di layar sentuh mobile) */
 .mv-btn:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: translate(0, 0);
+  transform: translate(0, 0) scale(0.98);
   box-shadow: 0 0 0 0 transparent;
 }
 

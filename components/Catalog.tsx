@@ -21,7 +21,7 @@ export function Catalog() {
   return (
     <section
       id="produk"
-      className="border-t border-navy/15 bg-cream py-16 text-navy sm:py-20 lg:py-24"
+      className="border-t border-navy/15 bg-cream py-12 text-navy sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-5 border-b border-navy/15 pb-7 sm:flex-row sm:items-end">
@@ -39,7 +39,7 @@ export function Catalog() {
 
           <Link
             href="/produk"
-            className="mv-btn mv-btn-navy inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-full border border-navy bg-navy px-6 py-2.5 text-sm font-semibold text-white"
+            className="mv-btn mv-btn-navy inline-flex min-h-[46px] w-full shrink-0 items-center justify-center rounded-full border border-navy bg-navy px-6 py-2.5 text-sm font-semibold text-white sm:w-auto"
           >
             Lihat Semua Produk
           </Link>
@@ -75,7 +75,7 @@ export function Catalog() {
                   </span>
                 </button>
 
-                <div className="p-6">
+                <div className="p-5 sm:p-6">
                   <p className="text-xs font-semibold text-[#3A455B]">
                     {item.category}
                   </p>
@@ -100,11 +100,11 @@ export function Catalog() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-navy/10 bg-cream/60 px-6 py-4">
+              <div className="grid grid-cols-2 gap-2.5 border-t border-navy/10 bg-cream/60 px-4 py-3.5 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-4">
                 <button
                   type="button"
                   onClick={() => setSelectedProduct(item)}
-                  className="mv-btn mv-btn-outline inline-flex min-h-[44px] items-center justify-center rounded-xl border border-navy/25 bg-white px-4 py-2 text-sm font-semibold text-navy"
+                  className="mv-btn mv-btn-outline inline-flex min-h-[44px] items-center justify-center rounded-xl border border-navy/25 bg-white px-3 py-2 text-xs font-semibold text-navy sm:px-4 sm:text-sm"
                 >
                   Lihat Spesifikasi
                 </button>
@@ -112,7 +112,7 @@ export function Catalog() {
                   href={buildProductWhatsAppUrl(item.name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mv-btn mv-btn-navy inline-flex min-h-[44px] items-center justify-center rounded-xl border border-navy bg-navy px-5 py-2 text-sm font-semibold text-white"
+                  className="mv-btn mv-btn-navy inline-flex min-h-[44px] items-center justify-center rounded-xl border border-navy bg-navy px-3 py-2 text-xs font-semibold text-white sm:px-5 sm:text-sm"
                 >
                   Tanya Produk
                 </a>

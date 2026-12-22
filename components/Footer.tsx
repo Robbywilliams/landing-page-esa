@@ -69,7 +69,7 @@ export function Footer() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 sm:pb-12 sm:pt-16 lg:px-8 lg:pt-20"
+        className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 sm:pb-12 sm:pt-16 lg:px-8 lg:pt-20"
       >
         {/* Logo resmi Esa Mandiri Cipta */}
         <div>
@@ -93,7 +93,7 @@ export function Footer() {
           <div className="inline-flex flex-col">
             <p
               aria-hidden="true"
-              className="select-none text-[clamp(4.5rem,13vw,9rem)] font-extrabold leading-[0.86] tracking-[-0.045em] text-cream"
+              className="select-none text-[clamp(3.75rem,17vw,9rem)] font-extrabold leading-[0.86] tracking-[-0.045em] text-cream"
             >
               ESA<span className="text-gold">.</span>
             </p>
@@ -133,15 +133,15 @@ export function Footer() {
         </div>
 
         {/* Garis Pembatas & Baris Bawah: Copyright Kiri | Info Kontak Cepat Kanan */}
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 text-xs text-[#D6DCE5] sm:mt-12 sm:text-sm md:flex-row md:items-center md:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-5 text-xs text-[#D6DCE5] sm:mt-12 sm:gap-4 sm:pt-6 sm:text-sm md:flex-row md:items-center md:justify-between">
           <p>{SITE_INFO.copyright}</p>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 sm:gap-x-6">
             <a
               href={SITE_INFO.mapsDirectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-gold-light"
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-gold-light md:min-h-0"
             >
               Tandes, Surabaya
             </a>
@@ -149,13 +149,13 @@ export function Footer() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-gold-light"
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-gold-light md:min-h-0"
             >
               {SITE_INFO.phoneDisplay}
             </a>
             <a
               href={`mailto:${SITE_INFO.email}`}
-              className="break-all transition-colors hover:text-gold-light"
+              className="inline-flex min-h-[44px] items-center break-all transition-colors hover:text-gold-light md:min-h-0"
             >
               {SITE_INFO.email}
             </a>

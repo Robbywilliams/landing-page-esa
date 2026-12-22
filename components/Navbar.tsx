@@ -216,6 +216,22 @@ export function Navbar() {
   return (
     <>
       <NavSplashOverlay visible={splashVisible} label={splashLabel} />
+
+      {/* Backdrop sentuh di luar header agar tap di area luar menutup menu tanpa menggeser halaman */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setMenuOpen(false)}
+            className="fixed inset-0 z-40 bg-navy/45 backdrop-blur-[2px] md:hidden"
+          />
+        )}
+      </AnimatePresence>
+
       <motion.header
         initial="visible"
         animate={animState}
@@ -318,7 +334,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-2xl border border-navy/15 bg-cream px-4 pb-5 pt-3 shadow-lg md:hidden"
+              className="pointer-events-auto absolute inset-x-3 top-full z-50 mt-2 mx-auto max-w-6xl rounded-2xl border border-navy/15 bg-cream px-4 pb-5 pt-3 shadow-2xl sm:inset-x-6 md:hidden"
             >
               <ul className="space-y-1">
                 {NAV_LINKS.map((item, idx) => {

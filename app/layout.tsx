@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import { SITE_INFO } from "@/lib/content";
@@ -13,6 +13,13 @@ const poppins = Poppins({
   variable: "--font-poppins",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0E1628",
+};
 
 export const metadata: Metadata = {
   /* GANTI DENGAN DOMAIN RESMI SAAT DEPLOY */

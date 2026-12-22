@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
@@ -22,28 +22,28 @@ const CARD_THEMES = [
     tag: "SATU MITRA TERPADU",
     surface: "dark" as const,
     tilt: -1.4,
-    stickyTop: "md:top-24",
+    stickyTop: "top-[4.5rem] md:top-24",
   },
   {
     number: "02",
     tag: "SPESIFIKASI FLEKSIBEL",
     surface: "cream" as const,
     tilt: 1.3,
-    stickyTop: "md:top-28",
+    stickyTop: "top-[5.25rem] md:top-28",
   },
   {
     number: "03",
     tag: "ADMINISTRASI TERTIB",
     surface: "dark" as const,
     tilt: -1.1,
-    stickyTop: "md:top-32",
+    stickyTop: "top-[6rem] md:top-32",
   },
   {
     number: "04",
     tag: "LAYANAN RESPONSIF",
     surface: "cream" as const,
     tilt: 0.7,
-    stickyTop: "md:top-36",
+    stickyTop: "top-[6.75rem] md:top-36",
   },
 ];
 
@@ -199,11 +199,13 @@ function StackedReasonCard({
   title,
   description,
   reducedMotion,
+  isDesktop,
 }: {
   index: number;
   title: string;
   description: string;
   reducedMotion: boolean | null;
+  isDesktop: boolean;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const theme = CARD_THEMES[index] ?? CARD_THEMES[0];
@@ -214,17 +216,19 @@ function StackedReasonCard({
     offset: ["start end", "center center"],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
+  const activeTilt = isDesktop ? theme.tilt : theme.tilt * 0.7;
+
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
   const rotate = useTransform(
     scrollYProgress,
     [0, 1],
-    [theme.tilt * 1.4, theme.tilt]
+    [activeTilt * 1.4, activeTilt]
   );
 
   return (
     <div
       ref={cardRef}
-      className={`sticky top-20 ${theme.stickyTop} mb-7 last:mb-0 sm:mb-9`}
+      className={`sticky ${theme.stickyTop} mb-7 last:mb-0 sm:mb-9`}
       style={{ zIndex: 10 + index }}
     >
       <motion.article
@@ -236,7 +240,7 @@ function StackedReasonCard({
                 rotate,
               }
         }
-        className={`relative overflow-hidden rounded-3xl border p-6 shadow-[0_22px_50px_rgba(4,8,18,0.48)] transition-colors duration-300 sm:p-9 lg:p-11 ${
+        className={`relative overflow-hidden rounded-2xl border p-5 shadow-[0_22px_50px_rgba(4,8,18,0.48)] transition-colors duration-300 sm:rounded-3xl sm:p-9 lg:p-11 ${
           isCream
             ? "border-gold/55 bg-cream text-navy"
             : "border-white/20 bg-navy-surface text-white"
@@ -314,7 +318,7 @@ function StackedReasonCard({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mv-btn mv-btn-navy inline-flex min-h-[44px] items-center justify-center rounded-full border border-navy bg-navy px-6 py-2.5 text-sm font-semibold text-white"
+                  className="mv-btn mv-btn-navy inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-navy bg-navy px-6 py-2.5 text-sm font-semibold text-white sm:w-auto"
                 >
                   Konsultasi Pengadaan
                 </a>
@@ -330,6 +334,15 @@ function StackedReasonCard({
 export function WhyUs() {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -343,13 +356,14 @@ export function WhyUs() {
     <section
       id="mengapa"
       ref={sectionRef}
-      className="relative overflow-x-clip bg-navy py-20 text-white sm:py-24 lg:py-28"
+      className="relative overflow-x-clip bg-navy py-14 text-white sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Heading melengkung besar khas Bucks Sauce */}
         <div className="relative flex flex-col items-center">
           <h2 className="sr-only">{WHY_US_CONTENT.sectionTitle}</h2>
 
+          {/* Versi mobile: lengkung lebih kompak agar teks tetap besar & beranimasi saat scroll di layar HP */}
           <motion.div
             style={
               reducedMotion
@@ -359,7 +373,47 @@ export function WhyUs() {
                     scale: archScale,
                   }
             }
-            className="w-full max-w-5xl"
+            className="w-full sm:hidden"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 640 165"
+              width={640}
+              height={165}
+              className="h-auto w-full"
+            >
+              <defs>
+                <path
+                  id="why-esa-arch-mobile"
+                  d="M 24,142 Q 320,26 616,142"
+                  fill="none"
+                />
+              </defs>
+              <text
+                fill="#FAF7F0"
+                fontSize="37"
+                fontWeight="800"
+                letterSpacing="1"
+                textAnchor="middle"
+              >
+                <textPath href="#why-esa-arch-mobile" startOffset="50%">
+                  MENGAPA ESA MANDIRI CIPTA
+                </textPath>
+              </text>
+            </svg>
+          </motion.div>
+
+          {/* Versi tablet & desktop */}
+          <motion.div
+            style={
+              reducedMotion
+                ? undefined
+                : {
+                    y: archY,
+                    scale: archScale,
+                  }
+            }
+            className="hidden w-full max-w-5xl sm:block"
           >
             <svg
               viewBox="0 0 1280 265"
@@ -390,13 +444,13 @@ export function WhyUs() {
           </motion.div>
 
           {/* Manifesto tengah (emas + putih tebal) + emblem melayang di sisi kanan */}
-          <div className="relative -mt-6 flex flex-col items-center gap-5 sm:-mt-10 md:flex-row md:justify-center md:gap-8">
+          <div className="relative -mt-2 flex flex-col items-center gap-4 sm:-mt-10 md:flex-row md:justify-center md:gap-8">
             <div className="max-w-md text-center">
-              <p className="text-sm font-semibold uppercase leading-snug tracking-[0.06em] text-gold-light sm:text-base">
+              <p className="text-xs font-semibold uppercase leading-relaxed tracking-[0.06em] text-gold-light sm:text-base sm:leading-snug">
                 Kami hadir sebagai mitra pengadaan satu pintu untuk kantor,
                 sekolah, instansi, dan perusahaan.
               </p>
-              <p className="mt-1.5 text-sm font-extrabold uppercase tracking-[0.06em] text-white sm:text-base">
+              <p className="mt-1.5 text-xs font-extrabold uppercase tracking-[0.06em] text-white sm:text-base">
                 {ABOUT_CONTENT.closingLine}
               </p>
             </div>
@@ -407,8 +461,8 @@ export function WhyUs() {
           </div>
         </div>
 
-        {/* Tumpukan kartu miring interaktif dengan angka hollow raksasa (scroll-driven sticky stack) */}
-        <div className="mx-auto mt-10 max-w-4xl pb-6 sm:mt-14">
+        {/* Tumpukan kartu interaktif (rapi vertikal di mobile, sticky tilted stack di tablet/desktop) */}
+        <div className="mx-auto mt-8 max-w-4xl pb-2 sm:mt-14 sm:pb-6">
           {WHY_US_CONTENT.items.map((reason, idx) => (
             <StackedReasonCard
               key={reason.title}
@@ -416,6 +470,7 @@ export function WhyUs() {
               title={reason.title}
               description={reason.description}
               reducedMotion={reducedMotion}
+              isDesktop={isDesktop}
             />
           ))}
         </div>

@@ -10,15 +10,15 @@ export function HeroIsometricDiorama() {
   const animateScene = !prefersReduced;
 
   return (
-    <div className="relative mx-auto w-full max-w-[660px] select-none lg:max-w-none">
-      <div className="relative aspect-[16/13] w-full">
+    <div className="relative mx-auto w-full max-w-[540px] select-none sm:max-w-[660px] lg:max-w-none">
+      <div className="relative aspect-[16/13] w-full overflow-hidden lg:overflow-visible">
         <svg
           viewBox="38 30 602 460"
           width={640}
           height={490}
           role="img"
           aria-label="Ilustrasi isometrik 3D layanan pengadaan Esa Mandiri Cipta: bangunan klasik ESA dengan jalur pengadaan barang elektronik, keamanan, dan material"
-          className="h-full w-full overflow-visible"
+          className="h-full w-full"
         >
           <defs>
             <linearGradient id="floorTileTop" x1="0%" y1="0%" x2="100%" y2="100%">

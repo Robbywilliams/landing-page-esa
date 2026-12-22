@@ -93,7 +93,7 @@ export function Contact() {
   return (
     <section
       id="kontak"
-      className="relative overflow-x-clip bg-gradient-to-b from-[#0E1628] via-[#152340] to-[#0E1628] py-16 text-white sm:py-20 lg:py-24"
+      className="relative overflow-x-clip bg-gradient-to-b from-[#0E1628] via-[#152340] to-[#0E1628] py-12 text-white sm:py-20 lg:py-24"
     >
       {/* Pendar cahaya emas halus yang menyatukan transisi dari section atas ke footer */}
       <div
@@ -134,7 +134,7 @@ export function Contact() {
         >
           <div className="grid lg:grid-cols-12">
             {/* Kolom Kiri: Panel Navy Informasi Kontak & Peta */}
-            <div className="relative flex flex-col justify-between bg-navy-surface p-7 text-white sm:p-9 lg:col-span-5">
+            <div className="relative flex flex-col justify-between bg-navy-surface p-5 text-white sm:p-9 lg:col-span-5">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-light to-transparent"
@@ -183,7 +183,7 @@ export function Contact() {
                           href={buildWhatsAppUrl()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[38px] items-center text-sm font-semibold text-white underline decoration-gold/70 decoration-2 underline-offset-4 transition-colors hover:text-gold-light"
+                          className="inline-flex min-h-[44px] items-center text-sm font-semibold text-white underline decoration-gold/70 decoration-2 underline-offset-4 transition-colors hover:text-gold-light"
                         >
                           {SITE_INFO.phoneDisplay}
                         </a>
@@ -193,7 +193,7 @@ export function Contact() {
                             handleCopy("phone", SITE_INFO.phoneDisplay)
                           }
                           aria-label="Salin nomor WhatsApp"
-                          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/20 bg-navy px-3 py-1 text-[11px] font-semibold text-[#D6DCE5] transition-colors hover:border-gold hover:text-gold-light"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-navy px-3.5 py-1.5 text-xs font-semibold text-[#D6DCE5] transition-colors hover:border-gold hover:text-gold-light"
                         >
                           {copiedField === "phone" ? (
                             <>
@@ -222,7 +222,7 @@ export function Contact() {
                       <div className="mt-1 flex flex-wrap items-center gap-2.5">
                         <a
                           href={`mailto:${SITE_INFO.email}`}
-                          className="inline-flex min-h-[38px] items-center break-all text-sm font-semibold text-white underline decoration-gold/70 decoration-2 underline-offset-4 transition-colors hover:text-gold-light"
+                          className="inline-flex min-h-[44px] items-center break-all text-sm font-semibold text-white underline decoration-gold/70 decoration-2 underline-offset-4 transition-colors hover:text-gold-light"
                         >
                           {SITE_INFO.email}
                         </a>
@@ -230,7 +230,7 @@ export function Contact() {
                           type="button"
                           onClick={() => handleCopy("email", SITE_INFO.email)}
                           aria-label="Salin alamat email"
-                          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/20 bg-navy px-3 py-1 text-[11px] font-semibold text-[#D6DCE5] transition-colors hover:border-gold hover:text-gold-light"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-navy px-3.5 py-1.5 text-xs font-semibold text-[#D6DCE5] transition-colors hover:border-gold hover:text-gold-light"
                         >
                           {copiedField === "email" ? (
                             <>
@@ -271,7 +271,7 @@ export function Contact() {
                     href={SITE_INFO.mapsDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[38px] items-center gap-1.5 font-semibold text-gold-light underline decoration-gold/60 underline-offset-4 transition-colors hover:text-white"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-gold-light underline decoration-gold/60 underline-offset-4 transition-colors hover:text-white"
                   >
                     <span>Buka Google Maps</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -281,9 +281,9 @@ export function Contact() {
             </div>
 
             {/* Kolom Kanan: Formulir Permintaan Penawaran Modern */}
-            <div className="bg-cream p-7 sm:p-9 lg:col-span-7 lg:p-11">
-              <div className="border-b border-navy/15 pb-6">
-                <h3 className="text-2xl font-bold tracking-tight text-navy">
+            <div className="bg-cream p-5 sm:p-9 lg:col-span-7 lg:p-11">
+              <div className="border-b border-navy/15 pb-5 sm:pb-6">
+                <h3 className="text-xl font-bold tracking-tight text-navy sm:text-2xl">
                   Formulir Permintaan Penawaran
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#3A455B]">
@@ -315,7 +315,7 @@ export function Contact() {
                           role="radio"
                           aria-checked={selected}
                           onClick={() => setKategori(category)}
-                          className={`relative min-h-[40px] rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                          className={`relative min-h-[44px] rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:px-4 ${
                             selected
                               ? "border-navy text-gold-light"
                               : "border-navy/15 bg-white text-navy hover:border-navy/40 hover:bg-white/90"
@@ -367,7 +367,7 @@ export function Contact() {
                     }}
                     aria-invalid={Boolean(errors.nama)}
                     aria-describedby={errors.nama ? "error-nama" : undefined}
-                    className="mt-2 block min-h-[48px] w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-[#3A455B]/65 transition-all duration-200 hover:border-navy/35 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/35"
+                    className="mt-2 block min-h-[48px] w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-base text-navy placeholder:text-[#3A455B]/65 transition-all duration-200 hover:border-navy/35 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/35 sm:text-sm"
                   />
                   <AnimatePresence>
                     {errors.nama && (
@@ -415,7 +415,7 @@ export function Contact() {
                       aria-describedby={
                         errors.instansi ? "error-instansi" : undefined
                       }
-                      className="mt-2 block min-h-[48px] w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-[#3A455B]/65 transition-all duration-200 hover:border-navy/35 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/35"
+                      className="mt-2 block min-h-[48px] w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-base text-navy placeholder:text-[#3A455B]/65 transition-all duration-200 hover:border-navy/35 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/35 sm:text-sm"
                     />
                     <AnimatePresence>
                       {errors.instansi && (
@@ -461,7 +461,7 @@ export function Contact() {
                       aria-describedby={
                         errors.whatsapp ? "error-whatsapp" : undefined
                       }
-                      className="mt-2 block min-h-[48px] w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-[#3A455B]/65 transition-all duration-200 hover:border-navy/35 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/35"
+                      className="mt-2 block min-h-[48px] w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-base text-navy placeholder:text-[#3A455B]/65 transition-all duration-200 hover:border-navy/35 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/35 sm:text-sm"
                     />
                     <AnimatePresence>
                       {errors.whatsapp && (
@@ -506,7 +506,7 @@ export function Contact() {
                     }}
                     aria-invalid={Boolean(errors.pesan)}
                     aria-describedby={errors.pesan ? "error-pesan" : undefined}
-                    className="mt-2 block w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm leading-relaxed text-navy placeholder:text-[#3A455B]/65 transition-all duration-200 hover:border-navy/35 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/35"
+                    className="mt-2 block w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-base leading-relaxed text-navy placeholder:text-[#3A455B]/65 transition-all duration-200 hover:border-navy/35 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/35 sm:text-sm"
                   />
                   <AnimatePresence>
                     {errors.pesan && (

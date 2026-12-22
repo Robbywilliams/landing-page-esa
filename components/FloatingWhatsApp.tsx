@@ -29,7 +29,12 @@ export function FloatingWhatsApp() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
+    <div
+      style={{
+        bottom: "max(1rem, env(safe-area-inset-bottom))",
+      }}
+      className="fixed right-4 z-40 flex items-center gap-2 sm:right-5 sm:gap-2.5"
+    >
       <AnimatePresence>
         {showTop && (
           <motion.button
@@ -40,7 +45,7 @@ export function FloatingWhatsApp() {
             transition={{ duration: 0.2 }}
             onClick={scrollToTop}
             aria-label="Kembali ke atas"
-            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold/60 bg-navy text-gold-light shadow-md transition-colors hover:bg-navy-surface"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 bg-navy text-gold-light shadow-lg transition-colors hover:bg-navy-surface active:scale-95 sm:h-12 sm:w-12"
           >
             <ArrowUp className="h-5 w-5" aria-hidden="true" />
           </motion.button>
@@ -53,15 +58,15 @@ export function FloatingWhatsApp() {
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat WhatsApp"
+            aria-label="Chat WhatsApp Esa Mandiri Cipta"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.25 }}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-navy/20 bg-gold px-4 py-2.5 text-sm font-semibold text-navy shadow-md transition-colors hover:bg-gold-light active:translate-y-px"
+            className="inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-navy/20 bg-gold text-sm font-semibold text-navy shadow-lg transition-colors hover:bg-gold-light active:scale-95 sm:h-auto sm:min-h-[48px] sm:w-auto sm:px-4 sm:py-2.5"
           >
             <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span>Chat WhatsApp</span>
+            <span className="hidden sm:inline">Chat WhatsApp</span>
           </motion.a>
         )}
       </AnimatePresence>

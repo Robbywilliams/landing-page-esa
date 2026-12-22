@@ -275,7 +275,7 @@ export function VisionMission() {
   return (
     <section
       id="visi-misi"
-      className="relative overflow-hidden bg-navy py-16 text-white sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-navy py-12 text-white sm:py-20 lg:py-24"
     >
       {/* Latar diagonal arsitektural di belakang 3 kartu */}
       <div
@@ -306,7 +306,7 @@ export function VisionMission() {
         </div>
 
         {/* 3 Kartu Vertikal Sejajar (Ringkas, Simetris, Hover 3D Lift, Klik -> Pop-up Modal) */}
-        <div className="mt-12 grid gap-7 lg:grid-cols-3 lg:items-stretch lg:gap-8">
+        <div className="mt-9 grid gap-5 sm:mt-12 sm:gap-7 md:grid-cols-3 lg:items-stretch lg:gap-8">
           {CARDS.map((card) => {
             const isCream = card.surface === "cream";
 
@@ -327,7 +327,7 @@ export function VisionMission() {
                   type="button"
                   onClick={() => setActiveCardId(card.id)}
                   aria-haspopup="dialog"
-                  className={`group relative flex w-full cursor-pointer flex-col items-center justify-between overflow-hidden rounded-2xl border border-gold/25 px-7 py-8 text-center text-navy shadow-[0_24px_54px_rgba(4,8,18,0.42)] transition-all duration-300 ease-out hover:-translate-x-1 hover:-translate-y-2 hover:border-gold hover:shadow-[8px_10px_0_0_#C8A14A,0_26px_54px_rgba(4,8,18,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:px-8 sm:py-10 ${
+                  className={`group relative flex w-full cursor-pointer flex-col items-center justify-between overflow-hidden rounded-2xl border border-gold/25 px-6 py-7 text-center text-navy shadow-[0_24px_54px_rgba(4,8,18,0.42)] transition-all duration-300 ease-out active:scale-[0.99] sm:px-7 sm:py-9 lg:px-8 lg:py-10 [@media(hover:hover)]:hover:-translate-x-1 [@media(hover:hover)]:hover:-translate-y-2 [@media(hover:hover)]:hover:border-gold [@media(hover:hover)]:hover:shadow-[8px_10px_0_0_#C8A14A,0_26px_54px_rgba(4,8,18,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
                     isCream ? "bg-cream" : "bg-white"
                   }`}
                 >
@@ -395,27 +395,27 @@ export function VisionMission() {
                   : { opacity: 0, scale: 0.96, y: 12 }
               }
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-gold/40 bg-cream text-navy shadow-[0_32px_80px_rgba(4,8,18,0.65)]"
+              className="relative flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-gold/40 bg-cream text-navy shadow-[0_32px_80px_rgba(4,8,18,0.65)] sm:rounded-3xl"
             >
               {/* Header Modal Navy dengan Medali Ilustrasi */}
-              <div className="relative overflow-hidden bg-navy px-6 py-6 text-white sm:px-8 sm:py-7">
+              <div className="relative shrink-0 overflow-hidden bg-navy px-5 py-5 text-white sm:px-8 sm:py-7">
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-light to-gold/30"
                 />
 
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-4 sm:gap-5">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-gold/40 bg-cream p-2 sm:h-20 sm:w-20">
-                      {renderIcon(activeCard.id, "h-12 w-12 sm:h-16 sm:w-16")}
+                <div className="flex items-center justify-between gap-3 sm:gap-4">
+                  <div className="flex min-w-0 items-center gap-3.5 sm:gap-5">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-gold/40 bg-cream p-1.5 sm:h-20 sm:w-20 sm:p-2">
+                      {renderIcon(activeCard.id, "h-11 w-11 sm:h-16 sm:w-16")}
                     </div>
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-light">
+                    <div className="min-w-0">
+                      <p className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-gold-light sm:text-[11px] sm:tracking-[0.16em]">
                         {activeCard.eyebrow}
                       </p>
                       <h3
                         id="visi-misi-modal-title"
-                        className="mt-1 text-2xl font-bold uppercase tracking-[0.1em] text-white sm:text-3xl"
+                        className="mt-0.5 text-xl font-bold uppercase tracking-[0.08em] text-white sm:mt-1 sm:text-3xl sm:tracking-[0.1em]"
                       >
                         {activeCard.title}
                       </h3>
@@ -435,7 +435,7 @@ export function VisionMission() {
               </div>
 
               {/* Isi Detail Modal */}
-              <div className="max-h-[60vh] overflow-y-auto px-6 py-6 sm:px-8 sm:py-7">
+              <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-7">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeCard.id}
@@ -516,11 +516,11 @@ export function VisionMission() {
               </div>
 
               {/* Footer Modal: tombol Tutup */}
-              <div className="flex items-center justify-end border-t border-navy/15 bg-white px-6 py-4 sm:px-8">
+              <div className="flex shrink-0 items-center justify-end border-t border-navy/15 bg-white px-5 py-3.5 sm:px-8 sm:py-4">
                 <button
                   type="button"
                   onClick={() => setActiveCardId(null)}
-                  className="mv-btn mv-btn-navy inline-flex min-h-[42px] items-center justify-center rounded-full border border-navy bg-navy px-6 py-2 text-xs font-semibold text-white"
+                  className="mv-btn mv-btn-navy inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-navy bg-navy px-6 py-2 text-xs font-semibold text-white sm:w-auto"
                 >
                   Tutup
                 </button>

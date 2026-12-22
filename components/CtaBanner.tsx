@@ -115,7 +115,7 @@ export function CtaBanner() {
     <section
       ref={sectionRef}
       aria-labelledby="cta-banner-heading"
-      className="relative overflow-hidden border-t border-white/10 bg-navy pt-20 text-white sm:pt-28 lg:pt-32"
+      className="relative overflow-hidden border-t border-white/10 bg-navy pt-14 text-white sm:pt-24 lg:pt-32"
     >
       {/* Pencahayaan radial atmosferik halus di latar atas */}
       <div
@@ -133,7 +133,7 @@ export function CtaBanner() {
         >
           <h2
             id="cta-banner-heading"
-            className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[4rem]"
+            className="text-[1.85rem] font-bold leading-[1.12] tracking-tight sm:text-5xl sm:leading-[1.08] lg:text-[4rem]"
           >
             <span className="block text-cream">{CTA_BANNER_CONTENT.title}</span>
             <span className="mt-1.5 block text-gold-light">
@@ -141,16 +141,16 @@ export function CtaBanner() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-[46ch] text-base font-light leading-relaxed text-[#D6DCE5] sm:text-lg">
+          <p className="mx-auto mt-4 max-w-[46ch] text-[15px] font-light leading-relaxed text-[#D6DCE5] sm:mt-5 sm:text-lg">
             {CTA_BANNER_CONTENT.description}
           </p>
 
-          <div className="mt-9 flex justify-center">
+          <div className="mt-7 flex justify-center sm:mt-9">
             <a
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mv-btn mv-btn-outline-dark inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/25 bg-navy-surface px-8 py-3 text-sm font-semibold text-white sm:text-base"
+              className="mv-btn mv-btn-outline-dark inline-flex min-h-[48px] w-full max-w-xs items-center justify-center rounded-full border border-white/25 bg-navy-surface px-7 py-3 text-sm font-semibold text-white sm:w-auto sm:max-w-none sm:px-8 sm:text-base"
             >
               {CTA_BANNER_CONTENT.buttonLabel}
             </a>
@@ -162,7 +162,7 @@ export function CtaBanner() {
       <motion.div
         aria-hidden="true"
         style={reducedMotion ? undefined : { y: wordmarkY }}
-        className="relative z-10 mx-auto mt-12 w-full max-w-[1440px] select-none overflow-hidden px-2 sm:mt-16 lg:mt-20"
+        className="relative z-10 mx-auto mt-8 w-full max-w-[1440px] select-none overflow-hidden px-2 sm:mt-16 lg:mt-20"
       >
         <svg
           ref={svgRef}
@@ -195,7 +195,7 @@ export function CtaBanner() {
               x2="0"
               y2="1"
             >
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.09" />
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.14" />
               <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.01" />
             </linearGradient>
 

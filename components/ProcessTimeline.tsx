@@ -540,11 +540,11 @@ export function ProcessTimeline() {
       ref={sectionRef}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative overflow-x-clip bg-cream py-16 text-navy sm:py-20 lg:py-24"
+      className="relative overflow-x-clip bg-cream py-12 text-navy sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header editorial 2 kolom dengan indikator progres & tombol navigasi */}
-        <div className="flex flex-col gap-6 border-b border-navy/15 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 border-b border-navy/15 pb-6 sm:gap-6 sm:pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-0.5 w-8 bg-gold" />
@@ -552,13 +552,13 @@ export function ProcessTimeline() {
                 Tahapan Kerja Sama
               </p>
             </div>
-            <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">
               Alur Pengadaan
             </h2>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="min-w-[140px]">
+          <div className="flex flex-wrap items-center justify-between gap-4 sm:justify-start">
+            <div className="min-w-[130px] flex-1 sm:min-w-[140px] sm:flex-none">
               <div className="flex items-baseline justify-between text-xs font-bold tracking-[0.14em] text-navy">
                 <span>TAHAP</span>
                 <span>
@@ -601,10 +601,36 @@ export function ProcessTimeline() {
         </div>
 
         {/* Layout modern 2 kolom: Panel visual interaktif Navy (kiri) + Rail 5 langkah interaktif (kanan) */}
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="mt-8 grid gap-7 sm:mt-10 sm:gap-8 lg:grid-cols-12 lg:items-start">
           {/* Kiri: Stage Navy Interaktif */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <div className="relative overflow-hidden rounded-3xl border border-navy/15 bg-navy p-6 text-white shadow-[0_22px_50px_rgba(14,22,40,0.16)] sm:p-8">
+            {/* Pemilih cepat 01-05 khusus mobile tepat di atas kartu visual agar langsung terlihat */}
+            <div
+              role="group"
+              aria-label="Pilih nomor tahapan pengadaan"
+              className="mb-3 grid grid-cols-5 gap-2 lg:hidden"
+            >
+              {PROCESS_STEPS.map((step, idx) => {
+                const selected = idx === activeStep;
+                return (
+                  <button
+                    key={step.number}
+                    type="button"
+                    onClick={() => handleSelectStep(idx)}
+                    aria-pressed={selected}
+                    className={`inline-flex min-h-[44px] items-center justify-center rounded-xl border text-xs font-bold transition-colors ${
+                      selected
+                        ? "border-gold bg-navy text-gold-light"
+                        : "border-navy/20 bg-white text-navy hover:border-navy/45"
+                    }`}
+                  >
+                    {step.number}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative overflow-hidden rounded-3xl border border-navy/15 bg-navy p-5 text-white shadow-[0_22px_50px_rgba(14,22,40,0.16)] sm:p-8">
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-navy-surface px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] text-gold-light">
                   {currentMeta.badge}

@@ -311,7 +311,7 @@ export function Services() {
   return (
     <section
       id="layanan"
-      className="relative overflow-hidden bg-navy py-16 text-white sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-navy py-12 text-white sm:py-20 lg:py-24"
     >
       {/* Aksen arsitektural tipis navy-emas sesuai motif sampul */}
       <div
@@ -329,8 +329,8 @@ export function Services() {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          {/* Kolom kiri: tajuk + panggung visual layanan aktif */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-x-12 lg:gap-y-8">
+          {/* Tajuk section: selalu teratas di mobile & kiri atas di desktop */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-0.5 w-8 bg-gold" />
@@ -341,55 +341,13 @@ export function Services() {
             <h2 className="mt-3 text-2xl font-bold leading-snug text-white sm:text-3xl lg:text-[2.15rem]">
               {SERVICES_CONTENT.heading}
             </h2>
-
-            {/* Panggung visual & CTA kontekstual yang berubah mengikuti layanan aktif */}
-            <div
-              id="service-visual-panel"
-              role="tabpanel"
-              aria-labelledby={`service-item-${activeIndex}`}
-              className="mt-8 overflow-hidden rounded-2xl border border-gold/25 bg-navy-surface p-5 sm:p-6"
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeService.title}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <ServiceVisualStage iconName={activeService.iconName} />
-
-                  <div className="mt-4 border-t border-white/10 pt-4">
-                    <p className="text-xs font-semibold text-gold-light">
-                      {activeService.title}
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#D6DCE5]">
-                      {SERVICE_HIGHLIGHTS[activeService.iconName]}
-                    </p>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="mt-5">
-                <a
-                  href={buildWhatsAppUrl(
-                    `Halo Esa Mandiri Cipta, saya ingin berkonsultasi mengenai layanan ${activeService.title}.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mv-btn mv-btn-gold-on-dark inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-gold bg-gold px-5 py-2.5 text-sm font-semibold text-navy sm:w-auto"
-                >
-                  Diskusikan Layanan Ini
-                </a>
-              </div>
-            </div>
           </div>
 
-          {/* Kolom kanan: 3 panel layanan interaktif dengan indikator latar emas meluncur */}
+          {/* 3 panel layanan interaktif: langsung di bawah tajuk pada mobile agar mudah dipilih, kanan di desktop */}
           <div
             role="tablist"
             aria-label="Daftar layanan jasa pendukung"
-            className="space-y-4 lg:col-span-7"
+            className="space-y-3 sm:space-y-4 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2"
           >
             {SERVICES_CONTENT.items.map((service, index) => {
               const isActive = index === activeIndex;
@@ -427,10 +385,12 @@ export function Services() {
                     aria-controls="service-visual-panel"
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setActiveIndex(index)}
-                    onMouseEnter={() => setActiveIndex(index)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setActiveIndex(index);
+                    }}
                     onFocus={() => setActiveIndex(index)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`relative z-10 flex w-full flex-col gap-4 rounded-2xl border p-6 text-left transition-colors duration-200 sm:flex-row sm:items-start sm:gap-5 sm:p-7 ${
+                    className={`relative z-10 flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors duration-200 sm:gap-5 sm:p-7 ${
                       isActive
                         ? "border-transparent"
                         : "border-white/10 bg-navy-surface/40 hover:border-gold/30"
@@ -439,7 +399,7 @@ export function Services() {
                     <motion.div
                       animate={{ scale: isActive ? 1.05 : 1 }}
                       transition={{ duration: 0.22 }}
-                      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200 ${
+                      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200 sm:h-12 sm:w-12 ${
                         isActive
                           ? "border-gold bg-gold"
                           : "border-gold/30 bg-navy"
@@ -450,7 +410,7 @@ export function Services() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-3">
-                        <h3 className="text-lg font-bold text-white sm:text-xl">
+                        <h3 className="text-base font-bold text-white sm:text-xl">
                           {service.title}
                         </h3>
                         <span
@@ -461,7 +421,7 @@ export function Services() {
                         />
                       </div>
 
-                      <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-[#D6DCE5] sm:text-base">
+                      <p className="mt-1.5 max-w-[54ch] text-sm leading-relaxed text-[#D6DCE5] sm:mt-2 sm:text-base">
                         {service.description}
                       </p>
 
@@ -478,13 +438,55 @@ export function Services() {
                           ease: [0.22, 1, 0.36, 1],
                         }}
                         style={{ transformOrigin: "left center" }}
-                        className="mt-4 h-0.5 w-20 bg-gold"
+                        className="mt-3 h-0.5 w-20 bg-gold sm:mt-4"
                       />
                     </div>
                   </button>
                 </motion.div>
               );
             })}
+          </div>
+
+          {/* Panggung visual & CTA kontekstual: di bawah daftar tab pada mobile, kiri bawah pada desktop */}
+          <div
+            id="service-visual-panel"
+            role="tabpanel"
+            aria-labelledby={`service-item-${activeIndex}`}
+            className="overflow-hidden rounded-2xl border border-gold/25 bg-navy-surface p-5 sm:p-6 lg:col-span-5 lg:col-start-1 lg:row-start-2"
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeService.title}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <ServiceVisualStage iconName={activeService.iconName} />
+
+                <div className="mt-4 border-t border-white/10 pt-4">
+                  <p className="text-xs font-semibold text-gold-light">
+                    {activeService.title}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#D6DCE5]">
+                    {SERVICE_HIGHLIGHTS[activeService.iconName]}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-5">
+              <a
+                href={buildWhatsAppUrl(
+                  `Halo Esa Mandiri Cipta, saya ingin berkonsultasi mengenai layanan ${activeService.title}.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mv-btn mv-btn-gold-on-dark inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-gold bg-gold px-5 py-2.5 text-sm font-semibold text-navy sm:w-auto"
+              >
+                Diskusikan Layanan Ini
+              </a>
+            </div>
           </div>
         </div>
       </div>
