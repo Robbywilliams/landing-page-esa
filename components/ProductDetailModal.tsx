@@ -77,6 +77,7 @@ export function ProductDetailModal({
         >
           <motion.div
             ref={dialogRef}
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-labelledby="product-modal-title"

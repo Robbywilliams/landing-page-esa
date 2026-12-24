@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import { SITE_INFO } from "@/lib/content";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { SplashProvider } from "@/components/SplashNavigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -84,10 +85,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SmoothScroll>
-          <Navbar />
-          {children}
-          <Footer />
-          <FloatingWhatsApp />
+          <SplashProvider>
+            <Navbar />
+            {children}
+            <Footer />
+            <FloatingWhatsApp />
+          </SplashProvider>
         </SmoothScroll>
       </body>
     </html>

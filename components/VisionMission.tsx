@@ -435,7 +435,10 @@ export function VisionMission() {
               </div>
 
               {/* Isi Detail Modal */}
-              <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-7">
+              <div
+                data-lenis-prevent
+                className="flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-7"
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeCard.id}

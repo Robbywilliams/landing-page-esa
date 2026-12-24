@@ -96,8 +96,8 @@ export function Hero() {
                   type="text"
                   value={quickNeed}
                   onChange={(e) => setQuickNeed(e.target.value)}
-                  placeholder="Ketik kebutuhan (laptop, CCTV, uPVC, ATK)..."
-                  className="min-h-[44px] w-full rounded-lg bg-transparent px-1.5 text-base text-navy placeholder:text-[#3A455B]/75 focus-visible:outline-navy sm:text-sm"
+                  placeholder="Ketik kebutuhan (laptop, CCTV, ATK)..."
+                  className="min-h-[44px] w-full rounded-lg bg-transparent px-1 text-base text-navy placeholder:text-[#3A455B]/75 focus-visible:outline-navy sm:px-1.5 sm:text-sm"
                 />
               </div>
 

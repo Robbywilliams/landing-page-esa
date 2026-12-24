@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { ZoomIn } from "lucide-react";
+import { SplashLink } from "@/components/SplashNavigation";
 import {
   MARKET_PRICE_DISCLAIMER,
   getCuratedHomeProducts,
@@ -37,12 +37,13 @@ export function Catalog() {
             </h2>
           </div>
 
-          <Link
+          <SplashLink
             href="/produk"
+            splashLabel="Menuju Katalog Produk"
             className="mv-btn mv-btn-navy inline-flex min-h-[46px] w-full shrink-0 items-center justify-center rounded-full border border-navy bg-navy px-6 py-2.5 text-sm font-semibold text-white sm:w-auto"
           >
             Lihat Semua Produk
-          </Link>
+          </SplashLink>
         </div>
 
         {/* Grid 2x2 simetris untuk 4 produk perwakilan dari 4 kategori utama */}

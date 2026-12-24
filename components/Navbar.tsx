@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE_INFO } from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { NavSplashOverlay } from "@/components/NavSplashOverlay";
+import { useSplashNavigation } from "@/components/SplashNavigation";
 
 const TOTAL_NAV_SLOTS = NAV_LINKS.length + 2;
 
@@ -54,21 +54,19 @@ const getSlotVariants = (index: number) => ({
 
 export function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
+  const { triggerSplash } = useSplashNavigation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [splashVisible, setSplashVisible] = useState(false);
-  const [splashLabel, setSplashLabel] = useState("");
   const lastScrollY = useRef(0);
   const scrollAccum = useRef(0);
-  const splashTimers = useRef<number[]>([]);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    return () => {
-      splashTimers.current.forEach((id) => window.clearTimeout(id));
-    };
-  }, []);
+    setMenuOpen(false);
+    setHidden(false);
+    scrollAccum.current = 0;
+    lastScrollY.current = window.scrollY;
+  }, [pathname]);
 
   useEffect(() => {
     lastScrollY.current = window.scrollY;
@@ -119,79 +117,6 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const clearSplashTimers = () => {
-    splashTimers.current.forEach((id) => window.clearTimeout(id));
-    splashTimers.current = [];
-  };
-
-  const performNavigation = (href: string) => {
-    const isHome = pathname === "/";
-
-    if (href === "/" || href === "#top") {
-      if (isHome) {
-        window.scrollTo({ top: 0, behavior: "auto" });
-        lastScrollY.current = 0;
-      } else {
-        router.push("/");
-      }
-      return;
-    }
-
-    if (href.startsWith("/#")) {
-      const hash = href.slice(1);
-      if (isHome) {
-        const target = document.querySelector(hash);
-        if (target) {
-          const top = Math.max(
-            0,
-            target.getBoundingClientRect().top + window.scrollY - 80
-          );
-          window.scrollTo({ top, behavior: "auto" });
-          lastScrollY.current = top;
-        }
-      } else {
-        router.push(href);
-      }
-      return;
-    }
-
-    if (href === pathname) {
-      window.scrollTo({ top: 0, behavior: "auto" });
-      lastScrollY.current = 0;
-      return;
-    }
-
-    router.push(href);
-  };
-
-  const triggerSplash = (label: string, href?: string) => {
-    setMenuOpen(false);
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reduced) {
-      if (href) performNavigation(href);
-      return;
-    }
-
-    clearSplashTimers();
-    setSplashLabel(label);
-    setSplashVisible(true);
-
-    if (href) {
-      const jumpId = window.setTimeout(() => {
-        performNavigation(href);
-      }, 230);
-      splashTimers.current.push(jumpId);
-    }
-
-    const hideId = window.setTimeout(() => {
-      setSplashVisible(false);
-    }, 560);
-    splashTimers.current.push(hideId);
-  };
-
   const handleNavClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -202,12 +127,14 @@ export function Navbar() {
       return;
     }
     event.preventDefault();
+    setMenuOpen(false);
     const displayLabel =
       href === "/produk" ? "Menuju Katalog Produk" : `Menuju ${label}`;
     triggerSplash(displayLabel, href);
   };
 
   const handleWhatsAppClick = () => {
+    setMenuOpen(false);
     triggerSplash("Menghubungkan ke WhatsApp");
   };
 
@@ -215,8 +142,6 @@ export function Navbar() {
 
   return (
     <>
-      <NavSplashOverlay visible={splashVisible} label={splashLabel} />
-
       {/* Backdrop sentuh di luar header agar tap di area luar menutup menu tanpa menggeser halaman */}
       <AnimatePresence>
         {menuOpen && (
@@ -240,11 +165,11 @@ export function Navbar() {
         className="pointer-events-none sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 lg:px-8"
       >
         <div
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-navy/15 bg-cream px-4 py-2.5 shadow-md sm:px-6 ${
+          className={`mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-navy/15 bg-cream px-4 py-2.5 shadow-md sm:px-6 lg:gap-4 ${
             hidden ? "pointer-events-none" : "pointer-events-auto"
           }`}
         >
-          <motion.div variants={getSlotVariants(0)}>
+          <motion.div variants={getSlotVariants(0)} className="shrink-0">
             <Link
               href="/"
               data-splash-nav="true"
@@ -258,18 +183,17 @@ export function Navbar() {
                 width={88}
                 height={32}
                 fetchPriority="high"
-                className="h-7 w-auto sm:h-8"
+                className="h-6 w-auto sm:h-7 lg:h-8"
               />
             </Link>
           </motion.div>
 
           <nav
             aria-label="Navigasi utama"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-0.5 md:flex lg:gap-1"
           >
             {NAV_LINKS.map((item, idx) => {
-              const isCurrentPage =
-                item.href === "/produk" && pathname === "/produk";
+              const isCurrentPage = item.href === pathname;
               return (
                 <motion.div key={item.href} variants={getSlotVariants(idx + 1)}>
                   <Link
@@ -277,7 +201,7 @@ export function Navbar() {
                     data-splash-nav="true"
                     aria-current={isCurrentPage ? "page" : undefined}
                     onClick={(e) => handleNavClick(e, item.href, item.label)}
-                    className={`inline-flex min-h-[44px] items-center rounded-lg px-3.5 text-sm transition-colors ${
+                    className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-2 text-[13px] transition-colors lg:px-3.5 lg:text-sm ${
                       isCurrentPage
                         ? "bg-navy/10 font-semibold text-navy"
                         : "font-medium text-navy hover:bg-navy/5 hover:text-[#7D5D18]"
@@ -292,14 +216,14 @@ export function Navbar() {
 
           <motion.div
             variants={getSlotVariants(NAV_LINKS.length + 1)}
-            className="hidden items-center md:flex"
+            className="hidden shrink-0 items-center md:flex"
           >
             <a
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleWhatsAppClick}
-              className="mv-btn mv-btn-navy inline-flex min-h-[44px] items-center justify-center rounded-full border border-navy bg-navy px-5 text-sm font-semibold text-white"
+              className="mv-btn mv-btn-navy inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full border border-navy bg-navy px-3.5 text-[13px] font-semibold text-white lg:px-5 lg:text-sm"
             >
               Hubungi Kami
             </a>
@@ -338,8 +262,7 @@ export function Navbar() {
             >
               <ul className="space-y-1">
                 {NAV_LINKS.map((item, idx) => {
-                  const isCurrentPage =
-                    item.href === "/produk" && pathname === "/produk";
+                  const isCurrentPage = item.href === pathname;
                   return (
                     <motion.li
                       key={item.href}

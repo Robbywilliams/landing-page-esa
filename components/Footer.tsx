@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
+import { SplashLink } from "@/components/SplashNavigation";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE_INFO } from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -73,8 +73,9 @@ export function Footer() {
       >
         {/* Logo resmi Esa Mandiri Cipta */}
         <div>
-          <Link
+          <SplashLink
             href="/"
+            splashLabel="Menuju Beranda"
             aria-label="Kembali ke beranda Esa Mandiri Cipta"
             className="inline-flex min-h-[44px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
@@ -85,7 +86,7 @@ export function Footer() {
               height={36}
               className="h-8 w-auto sm:h-9"
             />
-          </Link>
+          </SplashLink>
         </div>
 
         {/* Wordmark Raksasa ESA. */}
